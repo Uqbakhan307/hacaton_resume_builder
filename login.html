@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(to bottom,#f3edff,#ffffff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ 
+}
+
+.login-container{
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(123,44,255,0.2);
+    text-align: center;
+    animation: fade 1s ease;
+}
+
+.skip{
+    text-align: right;
+    color: #7b2cff;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.top-img{
+    width: 200px;
+    margin: 10px auto;
+}
+
+h2{
+    margin-top: 10px;
+}
+
+.sub{
+    color: gray;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.input-box{
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.input-box i{
+    color: #7b2cff;
+    margin-right: 10px;
+}
+
+.input-box input{
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+.forgot{
+    text-align: right;
+    color: #7b2cff;
+    font-size: 13px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.btn{
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main{
+    background: #7b2cff;
+    color: white;
+}
+
+.main:hover{
+    background: #5e1fd6;
+}
+
+.outline{
+    background: transparent;
+    border: 2px solid #7b2cff;
+    color: #7b2cff;
+    margin-top: 10px;
+}
+
+.outline:hover{
+    background: #7b2cff;
+    color: white;
+}
+
+.or{
+    margin: 15px 0;
+    color: gray;
+}
+
+.social i{
+    font-size: 18px;
+    margin: 0 10px;
+    color: #7b2cff;
+    cursor: pointer;
+}
+
+@keyframes fade{
+    from{opacity:0; transform: translateY(20px);}
+    to{opacity:1; transform: translateY(0);}
+}
+
+</style>
+<body>
+
+<div class="login-container">
+
+    <p class="skip">Skip</p>
+
+    <img src="images-removebg-preview.png" class="top-img">
+
+    <h2>Let’s Get Started</h2>
+    <p class="sub">First you have to login your account</p>
+
+    <div class="input-box">
+        <i class="fa fa-envelope"></i>
+        <input type="email" id="email" placeholder="Enter Your Email">
+    </div>
+
+    <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="password" placeholder="Enter Your Password">
+    </div>
+    
+    
+    
+
+
+    <button class="btn main" onclick="login()">LOGIN</button>
+    <button class="btn outline" onclick="goSignup()">Create Account</button>
+
+    <p class="or">OR</p>
+
+    <div class="social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-google"></i>
+        <i class="fab fa-instagram"></i>
+    </div>
+
+</div>
+
+<script src="login.js"></script>
+<script>
+
+   function login(){
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let user = users.find(u => u.email === email && u.password === password);
+
+    if(user){
+        localStorage.setItem("loggedUser", JSON.stringify(user));
+        alert("Login Successful 🎉");
+        window.location.href = "dashboard.html";
+    }else{
+        alert("Invalid Email or Password ❌");
+    }
+}
+
+function goSignup(){
+    window.location.href = "signup.html";
+}
+
+</script>
+</body>
+</html>

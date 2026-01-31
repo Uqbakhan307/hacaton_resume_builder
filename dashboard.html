@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h4 class="logo">Resu<span>mo</span></h4>
+
+  <ul>
+    <li onclick="showForm()">Create Resume</li>
+    <li onclick="showPreview()">Preview Resume</li>
+    <li onclick="logout()">Logout</li>
+    <button class="btn btn-sm btn-secondary" onclick="toggleTheme()">🌙</button>
+
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- FORM -->
+<div id="formSection">
+<h3>Create Your Resume</h3>
+
+<div class="row">
+<div class="col-md-6">
+<input class="form-control mb-2" id="name" placeholder="Full Name">
+<input class="form-control mb-2" id="father" placeholder="Father Name">
+<input class="form-control mb-2" id="email" placeholder="Email">
+<input class="form-control mb-2" id="phone" placeholder="Phone">
+<input class="form-control mb-2" id="place" placeholder="City / Country">
+</div>
+
+<div class="col-md-6">
+<input class="form-control mb-2" id="qualification" placeholder="Qualification">
+<input class="form-control mb-2" id="experience" placeholder="Experience">
+<input class="form-control mb-2" id="skills" placeholder="Skills">
+<input class="form-control mb-2" id="github" placeholder="GitHub Link">
+<input class="form-control mb-2" id="linkedin" placeholder="LinkedIn Link">
+</div>
+</div>
+
+<textarea class="form-control mb-3" id="about" placeholder="About Yourself"></textarea>
+<textarea class="form-control mb-3" id="projects" placeholder="Projects"></textarea>
+
+<button class="btn btn-primary" onclick="saveResume()">Save Resume</button>
+</div>
+
+<!-- PREVIEW -->
+<div id="previewSection" class="d-none">
+<div class="resume-card" id="resumePreview"></div>
+<button class="btn btn-success mt-3" onclick="downloadResume()">Download Resume</button>
+</div>
+
+</div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

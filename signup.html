@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom,#f3edff,#ffffff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 15px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.input-box {
+  margin-bottom: 15px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-box input:focus {
+  border-color: #5f2cfa;
+  box-shadow: 0 0 0 2px rgba(95,44,250,0.2);
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5f2cfa, #7a5cff);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+}
+
+.or {
+  margin: 15px 0;
+  color: #999;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social span:hover {
+  background: #5f2cfa;
+  color: #fff;
+}
+
+#msg {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.social i{
+    font-size: 18px;
+    margin: 0 10px;
+    color: #7b2cff;
+    cursor: pointer;
+}
+
+</style>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <img src="Online-resume-bro.png" alt="signup" class="hero-img">
+
+      <h2>Create Your Account</h2>
+      <p class="subtitle">First you have to Signup your account</p>
+
+      <form id="signupForm">
+        <div class="input-box">
+          <input type="text" id="name" placeholder="Enter Your Name" required>
+        </div>
+
+        <div class="input-box">
+            
+          <input type="email" id="email" placeholder="Enter Your Email" required>
+        </div>
+
+        <div class="input-box">
+          
+          <input type="password" id="password" placeholder="Enter Your Password" required>
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="confirmPassword" placeholder="Re-enter Password" required>
+        </div>
+
+        <button type="submit" class="btn"> <a href="resume.html">SIGN UP</a></button>
+      </form>
+
+      <div class="or">OR</div>
+
+      <div class="social">
+        <div class="social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-google"></i>
+        <i class="fab fa-instagram"></i>
+    </div>
+      </div>
+
+      <p id="msg"></p>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+<script>
+    const form = document.getElementById("signupForm");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    msg.style.color = "red";
+    msg.innerText = "Passwords do not match!";
+    return;
+  }
+
+  const user = {
+    name,
+    email,
+    password
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  msg.style.color = "green";
+  msg.innerText = "Signup successful! 🎉";
+
+  form.reset();
+});
+function goLogin() {
+}
+
+</script>
+
+
+</body>
+</html>

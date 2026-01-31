@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Resume Builder</title>
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Builder</h1>
+        <form id="resumeForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="text" id="title" placeholder="Job Title (e.g. Frontend Developer)" required>
+            <input type="text" id="email" placeholder="Email" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <textarea id="summary" placeholder="Professional Summary" required></textarea>
+            <textarea id="skills" placeholder="Skills (comma separated)" required></textarea>
+            <textarea id="experience" placeholder="Experience (Company - Role - Years)" required></textarea>
+            <textarea id="education" placeholder="Education (Degree - School - Year)" required></textarea>
+            <button type="button" id="createResume">Create Resume</button>
+        </form>
+
+        <div id="resumeOutput" class="resume-output"></div>
+    </div>
+
+    <script src="resume.js"></script>
+</body>
+</html>
